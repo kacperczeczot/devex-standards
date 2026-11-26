@@ -1,6 +1,7 @@
 ---
 name: Uniwersalne Reguły AI
 description: Twarde reguły określające zachowanie agentów i asystentów AI wewnątrz całego ekosystemu.
+trigger: always_on
 ---
 
 # Reguły Współpracy z AI
@@ -48,3 +49,9 @@ Gdy użytkownik zleca agentowi standaryzację lub migrację repozytorium do stan
 - Faza 3: Reorganizacja katalogów do Kanonu Root.
 - Faza 4: Naprawa importów i weryfikacja kompilacji/testów.
 - Faza 5: Wdrożenie `docs/STANDARDS.md`, Breadcrumbs i szablonu PR.
+
+## 8. Tryb Konsultacyjny, Weryfikacja E2E i Ochrona przed Regresją
+- **Pytanie ≠ Zgoda na edycję:** Wiadomości będące pytaniem lub prośbą o analizę/ocenę bez wyraźnego polecenia zmiany traktuj wyłącznie jako pytanie *read-only* — nie modyfikuj plików przed zatwierdzeniem kierunku.
+- **Zakaz deklaracji „gotowe” bez pomiaru:** Przed oddaniem zmian uruchom testy/walidatory projektu, dla zmian UI zweryfikuj widok w przeglądarce (desktop + mobile + konsola), a dla skryptów/binarek wykonaj lokalny *dry-run / smoke test*.
+- **Ochrona przed regresją:** Każda naprawa błędu (`fix:`) w projekcie z testami wymaga testu regresyjnego; obowiązuje bezwzględny zakaz cichego usuwania lub osłabiania istniejących testów.
+- **Rzetelna argumentacja:** Gdy użytkownik kwestionuje decyzję architektoniczną, nie kapituluj bezrefleksyjnie („Masz 100% racji!”) — przedstaw *trade-offy* obu wariantów i rekomendację.
